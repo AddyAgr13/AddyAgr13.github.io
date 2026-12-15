@@ -121,6 +121,13 @@
   .deco-proj-mid{width:480px;height:auto;right:-70px;top:29%}
   .deco-proj-low{width:420px;height:auto;right:-100px;bottom:4%}
   .deco-proj-edge{top:16%;left:-14px;height:68%}
+  /* the two labelled routes down the left gutter: Projects is a circuit
+     trace with square pads, Experience a curved flight path with round
+     rings. Sized with "meet" so the start marker and end arrow are
+     always fully visible; hidden when the gutter is too narrow for
+     the labels to sit clear of the copy */
+  .route-deco{left:4px;top:70px;width:176px;height:calc(100% - 140px)}
+  @media (max-width:1319px){.route-deco{display:none}}
   /* target-lock circle sits in the gap between Experience and Skills:
      lowered (and a touch smaller) so its top clears the last Experience
      rule and its bottom clears the Skills heading rule */
@@ -648,15 +655,48 @@
       </g>
       <circle class="node-pulse" cx="310" cy="180" r="5" fill="#e10600"/>
     </svg>
-    <!-- dashed route with nodes down the left margin of Projects (no labels) -->
-    <svg class="bg-deco deco-edge-l deco-proj-edge" width="110" viewBox="0 0 110 1000" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-      <path d="M55 -10 V1010" stroke="#2b2b2b" stroke-width="2" class="dash-move"/>
-      <g fill="#000" stroke="#5f5f5f" stroke-width="2">
-        <circle cx="55" cy="140" r="10"/><circle cx="55" cy="380" r="10"/>
-        <circle cx="55" cy="620" r="10"/><circle cx="55" cy="860" r="10"/>
+    <!-- Projects route: a circuit trace down the left gutter. It starts
+         at a chip (labelled Start), runs through square pads — Idea,
+         Build, Test, Ship, each with a pulsing red centre — and ends
+         in a downward arrowhead instead of trailing off. -->
+    <svg class="bg-deco route-deco" width="176" viewBox="0 0 176 1200" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <!-- solid trace with 45° jogs, drawn first so pads sit on top of it -->
+      <path d="M36 64 V168 L18 196 V232 L36 260 V388 L18 416 V452 L36 480 V608 L18 636 V672 L36 700 V828 L18 856 V892 L36 920 V1126"
+        fill="none" stroke="#3a3a3a" stroke-width="2.5"/>
+      <!-- start: a chip the trace comes out of -->
+      <g stroke="#5f5f5f" stroke-width="2">
+        <path d="M28 43v-12M44 43v-12M28 85v12M44 85v12M15 56H3M15 72H3" fill="none"/>
+        <rect x="15" y="43" width="42" height="42" fill="#050505"/>
+        <rect x="24" y="52" width="24" height="24" fill="none" stroke="rgba(225,6,0,.65)"/>
       </g>
-      <g fill="#e10600"><circle cx="55" cy="380" r="3.5"/><circle cx="55" cy="860" r="3.5"/></g>
-      <circle class="node-pulse" cx="55" cy="620" r="4" fill="#e10600"/>
+      <circle class="node-pulse" cx="36" cy="64" r="5" fill="#e10600"/>
+      <!-- square pads, every one with the same pulsing red centre -->
+      <g fill="#000" stroke="#7a7a7a" stroke-width="2">
+        <rect x="25" y="249" width="22" height="22"/>
+        <rect x="25" y="469" width="22" height="22"/>
+        <rect x="25" y="689" width="22" height="22"/>
+        <rect x="25" y="909" width="22" height="22"/>
+      </g>
+      <g fill="#e10600">
+        <circle class="node-pulse" cx="36" cy="260" r="5"/>
+        <circle class="node-pulse" cx="36" cy="480" r="5"/>
+        <circle class="node-pulse" cx="36" cy="700" r="5"/>
+        <circle class="node-pulse" cx="36" cy="920" r="5"/>
+      </g>
+      <!-- end: arrowhead the trace points into -->
+      <path d="M36 1158 L23 1124 H49 Z" fill="#e10600"/>
+      <path d="M24 1108 L36 1120 L48 1108" fill="none" stroke="rgba(225,6,0,.6)" stroke-width="2.5"/>
+      <!-- plain-word labels -->
+      <g stroke="#3d3d3d" stroke-width="2">
+        <path d="M57 64h-6M51 260h-4M51 480h-4M51 700h-4M51 920h-4"/>
+      </g>
+      <g font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing="1">
+        <text x="62" y="68" fill="#ff4d47" font-weight="600">START</text>
+        <text x="56" y="264" fill="#9a9a9a">IDEA</text>
+        <text x="56" y="484" fill="#9a9a9a">BUILD</text>
+        <text x="56" y="704" fill="#9a9a9a">TEST</text>
+        <text x="56" y="924" fill="#9a9a9a">SHIP</text>
+      </g>
     </svg>
     <svg class="bg-deco deco-bl" style="left:-270px;bottom:-125px;opacity:.55" width="540" height="270" viewBox="0 0 540 270" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
       <g fill="none" stroke="#2b2b2b" stroke-width="2">
@@ -758,14 +798,44 @@
 
   <!-- EXPERIENCE -->
   <section id="experience">
-    <svg class="bg-deco deco-edge-l" width="110" viewBox="0 0 110 1000" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-      <path d="M55 -10 V1010" stroke="#2b2b2b" stroke-width="2" class="dash-move"/>
-      <g fill="#000" stroke="#5f5f5f" stroke-width="2">
-        <circle cx="55" cy="130" r="10"/><circle cx="55" cy="350" r="10"/>
-        <circle cx="55" cy="570" r="10"/><circle cx="55" cy="790" r="10"/>
+    <!-- Experience route: deliberately unlike the Projects trace — a
+         curved dashed flight path. It starts at a target pad (labelled
+         Start), passes round rings — Research, Teaching, Speaking,
+         Organizing, each with a pulsing red centre — and ends in an
+         arrowhead pointing onward. -->
+    <svg class="bg-deco route-deco" width="176" viewBox="0 0 176 1200" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 64 C 84 150, 8 196, 40 260 S 2 412, 28 480 S 78 632, 40 700 S 4 852, 28 920 C 38 1000, 44 1072, 50 1128"
+        fill="none" stroke="rgba(225,6,0,.55)" stroke-width="2.4" class="dash-move"/>
+      <!-- start: a target / launch pad the path sets off from -->
+      <g fill="none" stroke="#5f5f5f" stroke-width="2">
+        <circle cx="40" cy="64" r="21"/>
+        <circle cx="40" cy="64" r="13" stroke="rgba(225,6,0,.6)"/>
+        <path d="M40 34v9M40 85v9M10 64h9M61 64h9"/>
       </g>
-      <g fill="#e10600"><circle cx="55" cy="130" r="3.5"/><circle cx="55" cy="570" r="3.5"/></g>
-      <circle class="node-pulse" cx="55" cy="350" r="4" fill="#e10600"/>
+      <circle class="node-pulse" cx="40" cy="64" r="5" fill="#e10600"/>
+      <!-- round rings, every one with the same pulsing red centre -->
+      <g fill="#000" stroke="#7a7a7a" stroke-width="2">
+        <circle cx="40" cy="260" r="11"/>
+        <circle cx="28" cy="480" r="11"/>
+        <circle cx="40" cy="700" r="11"/>
+        <circle cx="28" cy="920" r="11"/>
+      </g>
+      <g fill="#e10600">
+        <circle class="node-pulse" cx="40" cy="260" r="4.5"/>
+        <circle class="node-pulse" cx="28" cy="480" r="4.5"/>
+        <circle class="node-pulse" cx="40" cy="700" r="4.5"/>
+        <circle class="node-pulse" cx="28" cy="920" r="4.5"/>
+      </g>
+      <!-- end: arrowhead along the path's direction -->
+      <path d="M52 1160 L38 1128 L66 1132 Z" fill="#e10600"/>
+      <!-- plain-word labels -->
+      <g font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing="1">
+        <text x="70" y="68" fill="#ff4d47" font-weight="600">START</text>
+        <text x="60" y="264" fill="#9a9a9a">RESEARCH</text>
+        <text x="48" y="484" fill="#9a9a9a">TEACHING</text>
+        <text x="60" y="704" fill="#9a9a9a">SPEAKING</text>
+        <text x="48" y="924" fill="#9a9a9a">ORGANIZING</text>
+      </g>
     </svg>
     <svg class="bg-deco deco-tr" width="340" height="230" viewBox="0 0 340 230" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
       <g>
