@@ -115,10 +115,17 @@
   .deco-edge-l{top:0;left:-24px;height:100%}
   .deco-top{top:0;left:0;width:100%}
   /* candlesticks squeezed into the top-right corner, clear of the Projects rule */
-  .deco-candles{width:380px;height:auto;right:-80px;top:-48px}
-  /* target-lock circle sits in the gap between Experience and Skills */
+  .deco-candles{width:470px;height:auto;right:-105px;top:-64px}
+  /* extra motifs down the Projects section so the rows below the chart
+     don't sit on empty black: network mid-right, landing rings low-right */
+  .deco-proj-mid{width:480px;height:auto;right:-70px;top:29%}
+  .deco-proj-low{width:420px;height:auto;right:-100px;bottom:4%}
+  .deco-proj-edge{top:16%;left:-14px;height:68%}
+  /* target-lock circle sits in the gap between Experience and Skills:
+     lowered (and a touch smaller) so its top clears the last Experience
+     rule and its bottom clears the Skills heading rule */
   #experience{overflow-x:clip;overflow-y:visible}
-  .deco-target{width:400px;height:auto;right:40px;bottom:-128px}
+  .deco-target{width:330px;height:auto;right:40px;bottom:-141px}
   /* scope graph + knobs complete inside Skills, above the Education boundary */
   .deco-scope{left:-250px;bottom:-18px;opacity:.55}
   /* education radar: whole circle vertically, bleeding off the right edge only */
@@ -147,8 +154,10 @@
   @media (max-width:759px){
     .bg-deco{opacity:.45}
     .deco-edge-l{display:none}
-    .deco-candles{width:260px;right:-110px;top:-30px}
-    .deco-target{width:300px;right:-170px;bottom:-100px}
+    .deco-candles{width:315px;right:-135px;top:-42px}
+    .deco-proj-mid{width:380px;right:-255px}
+    .deco-proj-low{width:340px;right:-235px}
+    .deco-target{width:260px;right:-140px;bottom:-107px}
     .deco-scope{left:-310px;bottom:-30px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -556,7 +565,6 @@
       </g>
       <circle cx="376" cy="92" r="14" fill="none" stroke="rgba(225,6,0,.5)" stroke-width="2"/>
       <circle class="node-pulse" cx="376" cy="92" r="6" fill="#e10600"/>
-      <text x="72" y="292" font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing="2" fill="#5a5a5a">AGENT MESH</text>
     </svg>
     <div class="wrap">
     <div class="sec-head reveal"><span class="no">01</span><h2>About</h2><span class="rule"></span></div>
@@ -587,9 +595,6 @@
   <!-- PROJECTS -->
   <section id="projects">
     <svg class="bg-deco deco-tr deco-candles" width="500" height="320" viewBox="0 0 500 320" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-      <g stroke="#1d1d1d" stroke-width="1.6">
-        <path d="M90 60H480M90 120H480M90 180H480"/>
-      </g>
       <g stroke-width="2.4">
         <path d="M84 150v96" stroke="#5f5f5f"/><rect x="70" y="172" width="28" height="52" fill="#000" stroke="#5f5f5f"/>
         <path d="M150 128v92" stroke="rgba(225,6,0,.65)"/><rect x="136" y="146" width="28" height="56" fill="rgba(225,6,0,.35)" stroke="rgba(225,6,0,.65)"/>
@@ -601,6 +606,57 @@
       <polyline points="52,232 150,196 240,208 330,150 414,118 472,76" fill="none"
         stroke="rgba(225,6,0,.55)" stroke-width="2.4" class="dash-move"/>
       <circle class="node-pulse" cx="472" cy="76" r="5" fill="#e10600"/>
+    </svg>
+    <!-- node network + orbit, mid-right of Projects (no labels) -->
+    <svg class="bg-deco deco-proj-mid" width="480" height="360" viewBox="0 0 480 360" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <g transform="rotate(-12 300 150)">
+        <ellipse cx="300" cy="150" rx="196" ry="54" fill="none" stroke="#2b2b2b" stroke-width="2" stroke-dasharray="3 9"/>
+        <ellipse cx="300" cy="150" rx="196" ry="54" fill="none" stroke="rgba(225,6,0,.26)" stroke-width="2" class="dash-move"/>
+      </g>
+      <g stroke="#2e2e2e" stroke-width="1.8">
+        <path d="M150 84 L268 150 M150 84 L206 238 M268 150 L392 96 M268 150 L360 252 M206 238 L360 252 M392 96 L360 252 M206 238 L120 322 M360 252 L428 322"/>
+      </g>
+      <path d="M150 84 L268 150 L392 96" fill="none" stroke="rgba(225,6,0,.5)" stroke-width="2.2" class="dash-move"/>
+      <g fill="#000" stroke="#5f5f5f" stroke-width="2">
+        <circle cx="150" cy="84" r="7"/><circle cx="206" cy="238" r="7"/>
+        <circle cx="360" cy="252" r="7"/><circle cx="120" cy="322" r="6"/><circle cx="428" cy="322" r="6"/>
+      </g>
+      <circle cx="268" cy="150" r="15" fill="none" stroke="rgba(225,6,0,.5)" stroke-width="2"/>
+      <circle class="node-pulse" cx="268" cy="150" r="6" fill="#e10600"/>
+      <circle cx="392" cy="96" r="7" fill="#000" stroke="#8a8a8a" stroke-width="2"/>
+      <g stroke="#3d3d3d" stroke-width="2">
+        <path d="M96 168h24M108 156v24"/><path d="M416 178h24M428 166v24"/>
+      </g>
+    </svg>
+    <!-- landing rings + traces, low-right of Projects (no labels) -->
+    <svg class="bg-deco deco-proj-low" width="420" height="340" viewBox="0 0 420 340" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#2b2b2b" stroke-width="2">
+        <path d="M420 52 H300 L244 108 H150"/>
+        <path d="M420 288 H316 L260 232 H176"/>
+      </g>
+      <path d="M420 96 H330 L274 140 H190" fill="none" stroke="rgba(225,6,0,.42)" stroke-width="2"/>
+      <g fill="#000" stroke="#5f5f5f" stroke-width="2">
+        <circle cx="150" cy="108" r="5.5"/><circle cx="176" cy="232" r="5.5"/>
+      </g>
+      <circle cx="190" cy="140" r="5.5" fill="#000" stroke="#e10600" stroke-width="2"/>
+      <g fill="none" stroke="#2e2e2e" stroke-width="2">
+        <circle cx="310" cy="180" r="104"/><circle cx="310" cy="180" r="72" stroke-dasharray="4 9" class="spin-rev"/>
+        <circle cx="310" cy="180" r="42" stroke="rgba(225,6,0,.45)"/>
+      </g>
+      <g stroke="#3d3d3d" stroke-width="2">
+        <path d="M310 52v28M310 280v28M182 180h28M400 180h20"/>
+      </g>
+      <circle class="node-pulse" cx="310" cy="180" r="5" fill="#e10600"/>
+    </svg>
+    <!-- dashed route with nodes down the left margin of Projects (no labels) -->
+    <svg class="bg-deco deco-edge-l deco-proj-edge" width="110" viewBox="0 0 110 1000" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <path d="M55 -10 V1010" stroke="#2b2b2b" stroke-width="2" class="dash-move"/>
+      <g fill="#000" stroke="#5f5f5f" stroke-width="2">
+        <circle cx="55" cy="140" r="10"/><circle cx="55" cy="380" r="10"/>
+        <circle cx="55" cy="620" r="10"/><circle cx="55" cy="860" r="10"/>
+      </g>
+      <g fill="#e10600"><circle cx="55" cy="380" r="3.5"/><circle cx="55" cy="860" r="3.5"/></g>
+      <circle class="node-pulse" cx="55" cy="620" r="4" fill="#e10600"/>
     </svg>
     <svg class="bg-deco deco-bl" style="left:-270px;bottom:-125px;opacity:.55" width="540" height="270" viewBox="0 0 540 270" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
       <g fill="none" stroke="#2b2b2b" stroke-width="2">
@@ -710,10 +766,6 @@
       </g>
       <g fill="#e10600"><circle cx="55" cy="130" r="3.5"/><circle cx="55" cy="570" r="3.5"/></g>
       <circle class="node-pulse" cx="55" cy="350" r="4" fill="#e10600"/>
-      <g font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="2" fill="#5a5a5a">
-        <text x="74" y="134">LAB</text><text x="74" y="354">SAT</text>
-        <text x="74" y="574">DEV</text><text x="74" y="794">MUN</text>
-      </g>
     </svg>
     <svg class="bg-deco deco-tr" width="340" height="230" viewBox="0 0 340 230" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
       <g>
