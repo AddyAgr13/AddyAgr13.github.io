@@ -114,6 +114,15 @@
   .deco-bl{bottom:-40px;left:-60px}
   .deco-edge-l{top:0;left:-24px;height:100%}
   .deco-top{top:0;left:0;width:100%}
+  /* candlesticks squeezed into the top-right corner, clear of the Projects rule */
+  .deco-candles{width:380px;height:auto;right:-80px;top:-48px}
+  /* target-lock circle sits in the gap between Experience and Skills */
+  #experience{overflow-x:clip;overflow-y:visible}
+  .deco-target{width:400px;height:auto;right:40px;bottom:-128px}
+  /* scope graph + knobs complete inside Skills, above the Education boundary */
+  .deco-scope{left:-250px;bottom:-18px;opacity:.55}
+  /* education radar: whole circle vertically, bleeding off the right edge only */
+  .deco-edu{top:-20px;right:-90px}
   section::before{content:"";position:absolute;inset:0;pointer-events:none}
   #about::before{background:radial-gradient(560px 320px at 92% 4%,rgba(225,6,0,.07),transparent 65%)}
   #projects::before{background:radial-gradient(620px 360px at 4% 20%,rgba(225,6,0,.06),transparent 65%)}
@@ -138,6 +147,9 @@
   @media (max-width:759px){
     .bg-deco{opacity:.45}
     .deco-edge-l{display:none}
+    .deco-candles{width:260px;right:-110px;top:-30px}
+    .deco-target{width:300px;right:-170px;bottom:-100px}
+    .deco-scope{left:-310px;bottom:-30px}
   }
   @media (prefers-reduced-motion:reduce){
     .dash-move,.spin-slow,.spin-rev,.float-y,.sweep,.blink,.eq-bar{animation:none}
@@ -398,7 +410,6 @@
         <rect x="1252" y="238" width="136" height="134" fill="rgba(0,0,0,.55)"/>
         <circle cx="1272" cy="258" r="5" fill="none" stroke="#e10600"/>
       </g>
-      <text x="1320" y="312" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="16" letter-spacing="3" fill="#5c5c5c">ESP32</text>
 
       <!-- agent-node network, right of the intro copy -->
       <g stroke="#333" stroke-width="1.6">
@@ -411,7 +422,7 @@
       <circle cx="1096" cy="474" r="15" fill="none" stroke="rgba(225,6,0,.55)" stroke-width="2"/>
       <circle class="node-pulse" cx="1096" cy="474" r="6" fill="#e10600"/>
 
-      <!-- drone flight path: dashed route, waypoints, quadcopter, landing target -->
+      <!-- drone flight path: dashed route, route markers, quadcopter, landing target -->
       <path class="flight-path" d="M-20 316 C 250 216, 430 306, 648 196 S 1072 58, 1298 108"
         fill="none" stroke="rgba(225,6,0,.5)" stroke-width="2.2"/>
       <g fill="none" stroke="rgba(225,6,0,.65)" stroke-width="2">
@@ -419,7 +430,7 @@
       </g>
       <g fill="#e10600"><circle cx="648" cy="196" r="3.5"/><circle cx="982" cy="92" r="3.5"/></g>
       <g font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing="2" fill="#6a6a6a">
-        <text x="668" y="188">WP-01</text><text x="1002" y="84">WP-02</text>
+        <text x="668" y="188">ROUTE</text><text x="1002" y="84">DRONE</text>
       </g>
       <g opacity=".9">
         <path d="M1318 88 L1372 132 M1372 88 L1318 132" stroke="#8a8a8a" stroke-width="3" stroke-linecap="round"/>
@@ -530,9 +541,9 @@
         <circle cx="238" cy="150" r="6"/><circle cx="318" cy="232" r="6"/><circle cx="168" cy="262" r="6"/>
       </g>
       <circle class="node-pulse" cx="272" cy="196" r="5" fill="#e10600"/>
-      <text x="196" y="344" font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing="2" fill="#5a5a5a">PHOTONICS / AI INFRA</text>
     </svg>
-    <svg class="bg-deco deco-bl" width="520" height="300" viewBox="0 0 520 300" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <!-- raised so the bottom node (236,268) sits inside the section, not clipped below it -->
+    <svg class="bg-deco deco-bl" style="bottom:-2px" width="520" height="300" viewBox="0 0 520 300" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
       <g stroke="#242424" stroke-width="1.8">
         <path d="M96 62 L236 42 M96 62 L236 122 M96 62 L236 202 M96 142 L236 42 M96 142 L236 122 M96 142 L236 202 M96 142 L236 268 M96 222 L236 122 M96 222 L236 202 M96 222 L236 268"/>
         <path d="M236 42 L376 92 M236 122 L376 92 M236 122 L376 192 M236 202 L376 92 M236 202 L376 192 M236 268 L376 192"/>
@@ -575,9 +586,9 @@
 
   <!-- PROJECTS -->
   <section id="projects">
-    <svg class="bg-deco deco-tr" width="500" height="320" viewBox="0 0 500 320" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <svg class="bg-deco deco-tr deco-candles" width="500" height="320" viewBox="0 0 500 320" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
       <g stroke="#1d1d1d" stroke-width="1.6">
-        <path d="M30 60H480M30 120H480M30 180H480M30 240H480"/>
+        <path d="M90 60H480M90 120H480M90 180H480"/>
       </g>
       <g stroke-width="2.4">
         <path d="M84 150v96" stroke="#5f5f5f"/><rect x="70" y="172" width="28" height="52" fill="#000" stroke="#5f5f5f"/>
@@ -590,7 +601,6 @@
       <polyline points="52,232 150,196 240,208 330,150 414,118 472,76" fill="none"
         stroke="rgba(225,6,0,.55)" stroke-width="2.4" class="dash-move"/>
       <circle class="node-pulse" cx="472" cy="76" r="5" fill="#e10600"/>
-      <text x="52" y="292" font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing="2" fill="#5a5a5a">PAPER · FLAT BY CLOSE</text>
     </svg>
     <svg class="bg-deco deco-bl" style="left:-270px;bottom:-125px;opacity:.55" width="540" height="270" viewBox="0 0 540 270" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
       <g fill="none" stroke="#2b2b2b" stroke-width="2">
@@ -701,8 +711,8 @@
       <g fill="#e10600"><circle cx="55" cy="130" r="3.5"/><circle cx="55" cy="570" r="3.5"/></g>
       <circle class="node-pulse" cx="55" cy="350" r="4" fill="#e10600"/>
       <g font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="2" fill="#5a5a5a">
-        <text x="74" y="134">WP</text><text x="74" y="354">WP</text>
-        <text x="74" y="574">WP</text><text x="74" y="794">WP</text>
+        <text x="74" y="134">LAB</text><text x="74" y="354">SAT</text>
+        <text x="74" y="574">DEV</text><text x="74" y="794">MUN</text>
       </g>
     </svg>
     <svg class="bg-deco deco-tr" width="340" height="230" viewBox="0 0 340 230" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -720,16 +730,16 @@
       <path d="M24 190 H316" stroke="#3a3a3a" stroke-width="2"/>
       <text x="36" y="218" font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing="2" fill="#5a5a5a">TELEMETRY</text>
     </svg>
-    <svg class="bg-deco deco-br" width="520" height="280" viewBox="0 0 520 280" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <!-- lowered (see .deco-target) so the circle lies between Experience and Skills,
+         clear of the Competitions row; lower traces/label dropped so nothing
+         collides with the Skills heading rule or code text -->
+    <svg class="bg-deco deco-br deco-target" width="520" height="280" viewBox="0 0 520 280" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
       <g fill="none" stroke="#2b2b2b" stroke-width="2">
         <path d="M520 64 H372 L316 120 H208"/>
-        <path d="M520 116 H396 L340 172 H232"/>
-        <path d="M520 224 H340 L284 168"/>
-        <path d="M428 280 V216 L372 160 H268"/>
       </g>
-      <path d="M520 168 H388 L332 112 H220" fill="none" stroke="rgba(225,6,0,.42)" stroke-width="2"/>
+      <path d="M520 140 H400 L344 112 H220" fill="none" stroke="rgba(225,6,0,.42)" stroke-width="2"/>
       <g fill="#000" stroke="#5f5f5f" stroke-width="2">
-        <circle cx="208" cy="120" r="5.5"/><circle cx="232" cy="172" r="5.5"/><circle cx="268" cy="160" r="5.5"/>
+        <circle cx="208" cy="120" r="5.5"/>
       </g>
       <circle cx="220" cy="112" r="5.5" fill="#000" stroke="#e10600" stroke-width="2"/>
       <g fill="none" stroke="#333" stroke-width="2">
@@ -737,7 +747,6 @@
         <circle cx="120" cy="150" r="32" stroke="rgba(225,6,0,.45)"/>
       </g>
       <circle class="node-pulse" cx="120" cy="150" r="5" fill="#e10600"/>
-      <text x="120" y="262" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing="2" fill="#5a5a5a">TARGET LOCK</text>
     </svg>
     <div class="wrap">
     <div class="sec-head reveal"><span class="no">03</span><h2>Experience</h2><span class="rule"></span></div>
@@ -835,7 +844,7 @@
       </g>
       <rect class="blink" x="330" y="224" width="11" height="20" fill="#e10600"/>
     </svg>
-    <svg class="bg-deco deco-bl" style="left:-250px;bottom:-115px;opacity:.55" width="460" height="260" viewBox="0 0 460 260" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <svg class="bg-deco deco-bl deco-scope" width="460" height="260" viewBox="0 0 460 260" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
       <rect x="56" y="36" width="300" height="168" fill="none" stroke="#2e2e2e" stroke-width="2"/>
       <g stroke="#1e1e1e" stroke-width="1.6">
         <path d="M56 78H356M56 120H356M56 162H356M116 36V204M176 36V204M236 36V204M296 36V204"/>
@@ -856,15 +865,15 @@
 
   <!-- EDUCATION -->
   <section id="education">
-    <svg class="bg-deco deco-tr" width="440" height="340" viewBox="0 0 440 340" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <svg class="bg-deco deco-tr deco-edu" width="440" height="340" viewBox="0 0 440 340" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
       <g fill="none" stroke="#2c2c2c" stroke-width="2">
-        <circle cx="340" cy="70" r="150"/><circle cx="340" cy="70" r="104" stroke-dasharray="4 9" class="spin-slow"/>
-        <circle cx="340" cy="70" r="60" stroke="rgba(225,6,0,.4)"/>
+        <circle cx="340" cy="160" r="120"/><circle cx="340" cy="160" r="82" stroke-dasharray="4 9" class="spin-slow"/>
+        <circle cx="340" cy="160" r="46" stroke="rgba(225,6,0,.4)"/>
       </g>
       <g stroke="#3d3d3d" stroke-width="2">
-        <path d="M340 -96v52M340 186v52M174 70h52M454 70h52"/>
+        <path d="M340 8v34M186 160h34"/>
       </g>
-      <circle class="node-pulse" cx="340" cy="70" r="5" fill="#e10600"/>
+      <circle class="node-pulse" cx="340" cy="160" r="5" fill="#e10600"/>
       <text x="252" y="300" font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing="2" fill="#5a5a5a">35.31°N · 80.73°W</text>
     </svg>
     <svg class="bg-deco deco-bl" width="480" height="220" viewBox="0 0 480 220" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -905,7 +914,7 @@
     </g>
     <g fill="#e10600"><circle cx="470" cy="140" r="3.5"/><circle cx="920" cy="96" r="3.5"/></g>
     <g font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing="2" fill="#6a6a6a">
-      <text x="492" y="132">WP-03</text><text x="942" y="88">WP-04</text>
+      <text x="492" y="132">CHARLOTTE</text><text x="942" y="88">CONTACT</text>
     </g>
     <g class="float-y" opacity=".9">
       <path d="M1248 52 L1296 92 M1296 52 L1248 92" stroke="#8a8a8a" stroke-width="3" stroke-linecap="round"/>
