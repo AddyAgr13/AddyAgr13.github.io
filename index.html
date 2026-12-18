@@ -1260,7 +1260,7 @@
         +txt(60,44,"~800 STOCKS SCORED",13,W)+txt(740,368,"PAPER ONLY · FLAT BY CLOSE",12,R,"end");
       return svg(s,"Candlestick chart with a rising scoring line");
     },
-    starnet:function(){
+    starnet:function(){return '<a href="assets/starnet-workflow.png" target="_blank" rel="noopener"><img src="assets/starnet-workflow.png" alt="Freelance automation pipeline built on StarNet — click to expand" style="width:100%;display:block;cursor:zoom-in"></a>';
       var s="",boxes=[["INBOX","AGENT",78],["INTAKE","AGENT",208],["MANAGER","DELEGATES",338],
         ["SPECIALISTS","DO THE WORK",468],["VERIFY","QA CHECK",598],["OUTBOX","DELIVERY",718]];
       boxes.forEach(function(b,i){
@@ -1465,7 +1465,7 @@
     starnet:{kicker:"Personal project",status:"In progress",title:"Freelance Automation Pipeline — built on StarNet",
       cap:"Freelance automation pipeline, built on StarNet — click image to expand",
       lede:"My <strong>multi-agent freelance automation pipeline, built on StarNet</strong>: AI agents deliver client work end to end, and I only touch the final review.",
-      desc:["<a href=\"assets/starnet-workflow.png\" target=\"_blank\" rel=\"noopener\"><img src=\"assets/starnet-workflow.png\" alt=\"Freelance automation pipeline built on StarNet — click to expand\" style=\"width:55%;display:block;border:1px solid #222;margin:0 auto 12px;cursor:zoom-in\"></a>The pipeline routes an order through stages — <strong>inbox → intake → manager → specialists → verify → outbox</strong>. The manager doesn’t do the work itself: it <strong>delegates to specialist agents</strong> first, and they do the actual production for my freelance work — website builds, AI chatbots, general automation, and web scraping. Only then does the finished work go to <strong>Verify</strong> for a QA check.",
+      desc:["The pipeline routes an order through stages — <strong>inbox → intake → manager → specialists → verify → outbox</strong>. The manager doesn’t do the work itself: it <strong>delegates to specialist agents</strong> first, and they do the actual production for my freelance work — website builds, AI chatbots, general automation, and web scraping. Only then does the finished work go to <strong>Verify</strong> for a QA check.",
             "The design rule is strict: <strong>nothing reaches a buyer without my eyes on it</strong>. Specialists draft and build; Verify checks the work against the original request and sends it back if it’s wrong; I review and send. The architecture is one I drew up manually, and it’s built to scale to new gig types without redesigning each time."],
       highlights:["<strong>Multi-agent routing</strong> — inbox → intake → manager → specialists → verify → outbox","<strong>Manager delegates first</strong> — specialist agents do the production work","<strong>Verify (QA) after the build</strong> — work checked against the buyer’s request, sent back if wrong","<strong>Human at the end only</strong> — review and send, nothing auto-delivered"],
       tags:["AI agents","Automation","Freelancing","Pipelines"],
