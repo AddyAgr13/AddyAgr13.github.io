@@ -1801,5 +1801,5 @@
   document.getElementById("year").textContent=new Date().getFullYear();
 })();
 </script>
-<div id="lightbox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;align-items:center;justify-content:center;cursor:zoom-out"><img id="lightbox-img" style="max-width:94vw;max-height:94vh"></div><script>document.addEventListener("click",function(e){var t=e.target.closest(".lb-thumb");var lb=document.getElementById("lightbox");if(t){document.getElementById("lightbox-img").src=t.src;lb.style.display="flex";}else if(e.target.id==="lightbox"||e.target.id==="lightbox-img"){lb.style.display="none";}});</script></body>
+<div id="lightbox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99999;align-items:center;justify-content:center;cursor:zoom-out"><img id="lightbox-img" style="max-width:94vw;max-height:94vh"></div><script>document.addEventListener("click",function(e){var t=e.target.closest(".lb-thumb");var lb=document.getElementById("lightbox");if(t){document.getElementById("lightbox-img").src=t.src;lb.style.display="flex";}else if(e.target.id==="lightbox"||e.target.id==="lightbox-img"){lb.style.display="none";}});</script></body>
 </html>
