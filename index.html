@@ -841,8 +841,11 @@
       <span class="idx">/05</span>
       <h3>Omen <span class="pill done">Completed</span></h3><span class="open" aria-hidden="true">↗</span>
       <p>A <strong>completed, fully working</strong> project — essentially
-        <strong>SkyDive that works on Windows</strong>.</p>
-      <ul class="tags"><li>Windows</li><li>Completed</li></ul>
+        <strong>SkyDive that works on Windows</strong>. Its identity is a futuristic
+        <strong>neural complex</strong>: branching pathways and signal nodes converging
+        on a single watching core — a sign in the network, true to the name
+        <strong>Omen</strong>.</p>
+      <ul class="tags"><li>Windows</li><li>Neural pathways</li><li>Completed</li></ul>
       <span class="more">View details →</span>
     </button>
 
@@ -1330,6 +1333,54 @@
         +txt(718,278,"YOU SEND",11,R,"middle");
       return svg(s,"Diagram of an agent pipeline: inbox, intake, manager delegates to specialists, then verify checks the work before outbox");
     },
+    omen:function(){
+      // futuristic neural complex: branching pathways + signal nodes converging
+      // on a single watching core — a sign in the network, true to the name Omen
+      var s="",cx=400,cy=200;
+      // outer rings / orbit arcs
+      [168,128,88].forEach(function(r,i){
+        s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+(i===1?R:D)
+          +'" stroke-width="'+(i===1?2:1.5)+'" stroke-dasharray="'+(i===0?"3 9":(i===1?"14 10":"4 7"))+'"/>';
+      });
+      // dendrite branches: main pathways out from core, each splitting twice
+      var mains=[[cx,cy,150,70],[cx,cy,650,70],[cx,cy,105,205],[cx,cy,695,205],
+                 [cx,cy,190,335],[cx,cy,610,335],[cx,cy,400,42]];
+      var nodes=[];
+      mains.forEach(function(m,i){
+        var mx=(m[0]+m[2])/2+(i%2?26:-26), my=(m[1]+m[3])/2+(i%3-1)*22;
+        s+='<path d="M'+m[0]+' '+m[1]+' Q'+mx+' '+my+' '+m[2]+' '+m[3]+'" fill="none" stroke="'
+          +(i%2?W:R)+'" stroke-width="'+(i%2?2:3)+'" stroke-linecap="round"/>';
+        nodes.push([mx,my,5,i%2?W:R],[m[2],m[3],7,R]);
+        // secondary splits off each endpoint
+        [[-52,-34],[48,-40],[-40,42],[56,34]].forEach(function(o,j){
+          if((i+j)%2)return;
+          var ex=m[2]+o[0], ey=Math.max(34,Math.min(366,m[3]+o[1]));
+          s+='<path d="M'+m[2]+' '+m[3]+' Q'+((m[2]+ex)/2)+' '+((m[3]+ey)/2-14)+' '+ex+' '+ey
+            +'" fill="none" stroke="'+G+'" stroke-width="1.6" stroke-linecap="round"/>';
+          nodes.push([ex,ey,3.5,W]);
+        });
+      });
+      // cross-links between pathways (the complex)
+      [[150,70,400,42],[400,42,650,70],[105,205,190,335],[695,205,610,335],
+       [150,70,105,205],[650,70,695,205]].forEach(function(l){
+        s+='<path d="M'+l[0]+' '+l[1]+' L'+l[2]+' '+l[3]+'" stroke="'+D+'" stroke-width="1.5" stroke-dasharray="4 6"/>';
+      });
+      nodes.forEach(function(n){
+        s+='<circle cx="'+n[0]+'" cy="'+n[1]+'" r="'+(n[2]+4)+'" fill="none" stroke="'+D+'" stroke-width="1"/>'
+          +'<circle cx="'+n[0]+'" cy="'+n[1]+'" r="'+n[2]+'" fill="'+n[3]+'"/>';
+      });
+      // watching core: eye / omen sign
+      s+='<circle cx="'+cx+'" cy="'+cy+'" r="58" fill="#000" stroke="'+R+'" stroke-width="3.5"/>'
+        +'<path d="M'+(cx-44)+' '+cy+' Q'+cx+' '+(cy-40)+' '+(cx+44)+' '+cy
+        +' Q'+cx+' '+(cy+40)+' '+(cx-44)+' '+cy+' Z" fill="none" stroke="'+W+'" stroke-width="3"/>'
+        +'<circle cx="'+cx+'" cy="'+cy+'" r="17" fill="none" stroke="'+R+'" stroke-width="3"/>'
+        +'<circle cx="'+cx+'" cy="'+cy+'" r="7" fill="'+R+'"/>'
+        +txt(48,52,"OMEN",20,W,"start",6)+txt(48,78,"NEURAL COMPLEX",12,R,"start",3)
+        +txt(752,52,"SIGNAL CORE",12,G,"end",2)
+        +txt(48,368,"BRANCHING PATHWAYS",12,G,"start",2)
+        +txt(752,368,"A SIGN IN THE NETWORK",12,R,"end",2);
+      return svg(s,"Futuristic neural complex: branching neural pathways and signal nodes converging on a single watching eye core, the Omen identity");
+    },
     vr:function(){
       // simple stylized CAD-render look: boxy console, joystick, throttle, plain panel
       var s=txt(400,64,"FLIGHT CONTROL STATION",14,W,"middle",2)
@@ -1584,11 +1635,13 @@
       meta:[["Status","In progress"],["Type","Agent pipeline"],["Rule","Human reviews everything"]]},
 
     omen:{kicker:"Windows project",status:"Completed",title:"Omen",
+      cap:"Omen — futuristic neural complex: branching pathways converging on a watching signal core",
       lede:"<strong>Omen</strong> is completed and fully working — essentially <strong>SkyDive that works on Windows</strong>.",
-      desc:["Omen is a completed, fully working and functioning Windows project."],
-      highlights:["<strong>Completed</strong> and fully working","<strong>Windows</strong> project"],
-      tags:["Windows","Completed"],
-      meta:[["Status","Completed"],["Platform","Windows"]]},
+      desc:["Omen is a completed, fully working and functioning Windows project.",
+            "Its design identity is a <strong>futuristic neural complex</strong>: branching <strong>neural pathways</strong> and signal nodes converging on a single watching core — a sign forming in the network, which is exactly what the name <strong>Omen</strong> means."],
+      highlights:["<strong>Completed</strong> and fully working","<strong>Windows</strong> project","<strong>Neural-pathway identity</strong> — pathways converging on a watching core"],
+      tags:["Windows","Neural pathways","Completed"],
+      meta:[["Status","Completed"],["Platform","Windows"],["Identity","Neural complex"]]},
     runehq:{kicker:"Personal tracking system",status:"Completed",title:"Rune HQ",
       cap:"Rune HQ — personal tracking system — click image to expand",
       lede:"My <strong>personal tracking system</strong> — everything I'm building and owe, in one place.",
